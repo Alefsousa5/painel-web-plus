@@ -134,7 +134,35 @@ system-helper/          helper root validado e sem shell livre
 deploy/                 instalador, systemd, Nginx, sudoers e backup
 migrations/             versões do banco PostgreSQL
 tests/                  testes de autenticação, papéis e operações
+vpsmanager/             instalador WebPainel Gestor (Squid + SSH + gestão de usuários)
 ```
+
+## WebPainel Gestor (instalador VPS)
+
+Instalador de servidor para conexões SSH via proxy Squid, derivado do projeto
+[VPS Manager 2.0](https://github.com/marceloccms/ssh) de marceloccms (créditos
+ao autor original), adaptado e distribuído a partir deste repositório.
+
+O que o instalador faz:
+
+- Instala e configura o proxy Squid nas portas **80, 3128, 8080 e 8799**.
+- Configura o OpenSSH para rodar nas portas **22 e 443**.
+- Instala os comandos de gestão de usuários: `criarusuario`, `remover`,
+  `mudardata`, `expcleaner`, `sshlimiter`, `sshmonitor`, `alterarsenha`,
+  `alterarlimite`, `addhost`, `delhost` e `ajuda`.
+
+### Instalação (Ubuntu com root)
+
+```bash
+wget https://raw.githubusercontent.com/Alefsousa5/painel-web-plus/main/vpsmanager/webpainelgestor-setup.sh && bash webpainelgestor-setup.sh
+```
+
+Durante a instalação confirme o IP do servidor. Ao final, use o comando
+`ajuda` para listar os comandos disponíveis.
+
+> Nota: se o conteúdo ainda não estiver no branch `main`, ajuste
+> `REPO_BRANCH="main"` para o branch desejado dentro do arquivo
+> `vpsmanager/webpainelgestor-setup.sh`.
 
 ## Antes de expor à internet
 
